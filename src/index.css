@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --primary: #780d24;
+    --secondary: #4b0918;
+    --bg-ivory: #fff4e5;
+    --gold: #c99a54;
+    --gold-light: #dfbe82;
+    --gold-dark: #9a6f2e;
+    --text-burgundy: #641526;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #fff4e5;
+    color: #641526;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+  }
+
+  #root {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    border: none;
+    text-align: left;
+  }
+}
+
+/* Custom Font utilities */
+.font-arabic {
+  font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+}
+
+.font-heading {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.font-title {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-body {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Luxury Islamic & Gold Accents */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #dfbe82 0%, #c99a54 50%, #9a6f2e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #dfbe82 0%, #c99a54 50%, #9a6f2e 100%);
+}
+
+.burgundy-gradient {
+  background: linear-gradient(145deg, #780d24 0%, #4b0918 100%);
+}
+
+.card-ivory {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 154, 84, 0.35);
+  box-shadow: 0 15px 35px -5px rgba(120, 13, 36, 0.08), 0 5px 15px rgba(201, 154, 84, 0.08);
+}
+
+.card-burgundy {
+  background: linear-gradient(145deg, rgba(120, 13, 36, 0.96) 0%, rgba(75, 9, 24, 0.98) 100%);
+  border: 1px solid rgba(201, 154, 84, 0.45);
+  box-shadow: 0 20px 40px -10px rgba(75, 9, 24, 0.35), 0 0 25px rgba(201, 154, 84, 0.2);
+}
+
+.gold-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.gold-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 80%
+  );
+  transform: rotate(25deg) translateY(-100%);
+  animation: shimmer 4s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: rotate(25deg) translateY(-100%);
+  }
+  100% {
+    transform: rotate(25deg) translateY(100%);
+  }
+}
+
+/* Islamic Arch Outline */
+.islamic-arch {
+  border-top-left-radius: 50% 35%;
+  border-top-right-radius: 50% 35%;
+}
+
+/* Subtle floating animation */
+@keyframes floatLantern {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+.animate-float-lantern {
+  animation: floatLantern 6s ease-in-out infinite;
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.animate-gentle-pulse {
+  animation: gentlePulse 3.5s ease-in-out infinite;
+}
+
+/* Radiant Golden Glow for Studio Credit */
+@keyframes studioGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 18px rgba(223, 190, 130, 0.45),
+      0 0 36px rgba(201, 154, 84, 0.28),
+      inset 0 0 12px rgba(255, 244, 229, 0.15);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgba(255, 226, 168, 0.8),
+      0 0 56px rgba(201, 154, 84, 0.55),
+      inset 0 0 18px rgba(255, 244, 229, 0.3);
+  }
+}
+
+.studio-glow {
+  animation: studioGlow 2.8s ease-in-out infinite;
+}
